@@ -1,0 +1,19 @@
+- name: Installing "{{ tools }}"
+  ansible.builtin.apt:
+    name: "{{ tools }}"
+    state: present
+    update_cache: yes
+
+- name: Enabling nginx
+  ansible.builtin.service:
+    name: "{{ tools }}"
+    state: started
+    enabled: yes
+
+- name: Copy static files to /var/www/html
+  ansible.builtin.copy:
+    src: /home/ubuntu/project/nginx-roles/files/
+    dest: /var/www/html/
+    owner: ubuntu
+    group: ubuntu
+    mode: '0644'
